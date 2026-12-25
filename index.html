@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard Sponsorship P2KB Juli–Desember 2026</title>
+<meta name="claude:search" content="Dashboard grafik sponsorship pengembangan keprofesian berkelanjutan (P2KB), Juli sampai Desember 2026. Menampilkan surat penawaran masuk, diterima, ditolak, dan surat dukungan per bulan, serta laporan kegiatan, dengan warna identitas Kemenkes.">
+<style>
+:root{color-scheme:light;--bg:#f7f9fa;--card:#fff;--ink:#263238;--mute:#576765;--line:#dfe7e6;--head:#00A27F;--yes:#00A27F;--no:#C00000;--a:#00A27F;--b:#F77A00;--c:#889997;--soft:#C7EDEB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#172122;--card:#202d2e;--ink:#eef5f4;--mute:#a9bbb9;--line:#35494a;--no:#ff6b5e;--soft:#214443}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#172122;--card:#202d2e;--ink:#eef5f4;--mute:#a9bbb9;--line:#35494a;--no:#ff6b5e;--soft:#214443}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:960px;margin:auto;padding:20px 16px 40px}
+header{border-left:10px solid var(--head);padding-left:14px;margin-bottom:24px}
+h1{margin:0;font-size:1.6rem;line-height:1.25}h2{margin:32px 0 10px;font-size:1.2rem}
+p{margin:4px 0;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k,.card{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.k{padding:12px 14px;border-top:5px solid var(--a)}.k b{display:block;font-size:1.9rem;line-height:1.2}
+.card{padding:14px;margin-top:10px;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px}
+svg{display:block;width:100%;min-width:520px;height:auto}
+svg text{fill:var(--ink);font-size:13px}svg .in{fill:#fff;font-weight:600}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th,tr:last-child td{background:var(--soft);font-weight:600}
+</style></head><body><main>
+<header><h1>Sponsorship Pengembangan Keprofesian Berkelanjutan</h1><p>Rekapitulasi Juli–Desember 2026</p></header>
+
+<h2>1. Surat penawaran sponsor dan surat dukungan</h2>
+<div class="kpis" id="k1"></div>
+<div class="card"><div class="legend"><span><i style="background:var(--yes)"></i>Diterima / lolos verifikasi</span><span><i style="background:var(--no)"></i>Ditolak / tidak memenuhi kriteria</span><span><i style="background:var(--b)"></i>Surat dukungan masuk</span></div><div id="g1"></div></div>
+<div class="card" id="t1"></div>
+
+<h2>2. Laporan kegiatan sponsorship</h2>
+<div class="kpis" id="k2"></div>
+<div class="card"><div class="legend"><span><i style="background:var(--a)"></i>Persentase laporan perusahaan terhadap penawaran diterima (angka kecil: laporan / diterima). Garis putus-putus = 100%</span></div><div id="g2"></div></div>
+<div class="card" id="t2"></div>
+<p>Tanda – berarti sel pada rekap sumber masih kosong. Persentase membandingkan angka pada bulan yang sama, bukan pelacakan per surat. Nilai di atas 100% berarti laporan pada bulan itu lebih banyak daripada penawaran yang diterima pada bulan yang sama.</p>
+</main>
+<script>
+const B=['Juli','Agustus','September','Oktober','November','Desember'],
+M=[60,20,21,24,24,14],Y=[37,15,19,14,12,13],N=[23,5,2,10,12,1],
+P=[20,35,17,14,17,1],D=[0,null,4,0,1,0];
+const sum=a=>a.reduce((s,v)=>s+(v||0),0),pct=(a,b)=>(a/b*100).toLocaleString('id-ID',{maximumFractionDigits:1})+'%',v=x=>x??'–';
+const $=i=>document.getElementById(i);
+const kpi=(id,list)=>$(id).innerHTML=list.map(([l,n,c,s])=>`<div class="k" style="border-top-color:var(--${c})">${l}<b>${n}</b><p>${s}</p></div>`).join('');
+kpi('k1',[['Penawaran masuk',sum(M),'c','6 bulan'],['Diterima',sum(Y),'yes',pct(sum(Y),sum(M))+' dari masuk'],['Ditolak',sum(N),'no',pct(sum(N),sum(M))+' dari masuk'],['Surat dukungan',sum(D),'b','Agustus belum terisi']]);
+kpi('k2',[['Penawaran diterima',sum(Y),'yes','6 bulan'],['Laporan perusahaan',sum(P),'a','6 bulan'],['Perbandingan',pct(sum(P),sum(Y)),'b','laporan terhadap diterima']]);
+const H=300,base=265,T=(x,y,t,c='')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`,
+R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--${c})"/>`;
+const chart=(id,label,draw)=>$(id).innerHTML=`<svg viewBox="0 0 720 ${H}" role="img" aria-label="${label}">${B.map((b,i)=>draw(i,i*120+60)+T(i*120+60,H-10,b)).join('')}<line x1="0" x2="720" y1="${base}" y2="${base}" stroke="var(--line)"/></svg>`;
+chart('g1','Penawaran diterima dan ditolak per bulan',(i,x)=>{const k=3.9,a=Y[i]*k,b=N[i]*k;
+const d=(D[i]||0)*k;return R(x-38,base-a,50,a,'yes')+R(x-38,base-a-b-2,50,b,'no')+T(x-13,base-a/2+5,Y[i],'in')+(b>18?T(x-13,base-a-2-b/2+5,N[i],'in'):'')+T(x-13,base-a-b-9,'Masuk '+M[i])+R(x+18,base-d,22,d,'b')+T(x+29,base-d-6,v(D[i]))});
+chart('g2','Persentase laporan perusahaan terhadap penawaran diterima per bulan',(i,x)=>{const h=P[i]/Y[i]*100;return R(x-25,base-h,50,h,'a')+T(x,base-h-20,pct(P[i],Y[i]))+T(x,base-h-5,P[i]+' / '+Y[i])+(i==5?'<line x1="0" x2="720" y1="165" y2="165" stroke="var(--mute)" stroke-dasharray="5 5"/>':'')});
+const table=(id,head,rows)=>$(id).innerHTML=`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+table('t1',['Bulan','Penawaran masuk','Diterima','Ditolak','% diterima','Surat dukungan'],[...B.map((b,i)=>[b,M[i],Y[i],N[i],pct(Y[i],M[i]),v(D[i])]),['Total',sum(M),sum(Y),sum(N),pct(sum(Y),sum(M)),sum(D)]]);
+table('t2',['Bulan','Penawaran diterima','Laporan perusahaan','% laporan terhadap diterima'],[...B.map((b,i)=>[b,Y[i],P[i],pct(P[i],Y[i])]),['Total',sum(Y),sum(P),pct(sum(P),sum(Y))]]);
+</script></body></html>
